@@ -59,8 +59,10 @@ async def chat(
         )
 
         if not can_chat:
-            # Return upsell response
-            return UpsellResponse(upsell=True)
+            # Return upsell response - use ChatResponse with upsell=true
+            return ChatResponse(
+                reply="", mood="", stats={"intimacy": 0, "possession": 0.0}, upsell=True
+            )
 
         # Get soul information
         soul = await soul_service.get_soul_by_id(request.soul_id)
